@@ -18,6 +18,10 @@ sample records in this repository are synthetic and for demonstration only.
 
 ## Third-party assets
 
-- Inter is used under the SIL Open Font License 1.1, served by Google Fonts where referenced.
-- Sample photography, where used, comes from Unsplash under the Unsplash License.
-- All other dependencies keep their own licenses as declared in the package manifest.
+- No third-party fonts or photography are bundled; the dashboard uses system font
+  stacks.
+- The dashboard loads Google's sign-in mark from `www.gstatic.com` for the OAuth
+  button. That mark remains subject to Google's brand guidelines and is not
+  licensed by this project.
+- Dependencies keep their own licenses as declared in the package manifest; this
+  project does not relicense them.

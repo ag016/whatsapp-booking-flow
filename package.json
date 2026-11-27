@@ -8,10 +8,10 @@
   "homepage": "https://bifro.ca",
   "repository": {
     "type": "git",
-    "url": "https://github.com/bifro-tech/whatsapp-booking-flow.git"
+    "url": "https://github.com/ag016/whatsapp-booking-flow.git"
   },
   "bugs": {
-    "url": "https://github.com/bifro-tech/whatsapp-booking-flow/issues"
+    "url": "https://github.com/ag016/whatsapp-booking-flow/issues"
   },
   "keywords": [
     "whatsapp",

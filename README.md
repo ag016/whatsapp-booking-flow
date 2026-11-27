@@ -90,12 +90,43 @@ process, so run **one** instance.
 - Terminate TLS in front of the app and set `BASE_URL` to the HTTPS origin.
 - Set every secret in the environment, not in the image.
 
+## Theme and palette
+
+The operator dashboard ships in a stone-and-green palette — `#eef2ef` paper,
+`#101b16` ink, `#0f766e` accent — but none of it is fixed. Every visual token is
+declared at the top of [`public/dashboard/style.css`](public/dashboard/style.css)
+in `:root`:
+
+| Token | Default | What it controls |
+| --- | --- | --- |
+| `--paper` | `#eef2ef` | dashboard background and dot grid |
+| `--ink` | `#101b16` | sidebar, headings, buttons and rules |
+| `--accent` | `#0f766e` | highlights, badges and chart bars |
+| `--line` | `#d3ddd6` | hairlines, table borders and dividers |
+| `--font` | system sans stack | body text and controls |
+| `--serif` | Georgia stack | section headings |
+| `--mono` | system monospace | nav numbers, labels and figures |
+
+Change the tokens and the sidebar, cards, tables, setup wizard, login screen and
+print styles all follow. The dashboard is plain HTML, CSS and JS with no build
+step: edit `public/dashboard/style.css`, refresh the page. Brand text and the
+sidebar wordmark live in
+[`public/dashboard/index.html`](public/dashboard/index.html); the customer-facing
+WhatsApp copy is separate, in `config/industry-presets.js` and `services/`.
+
+Everything visual — palette, typography, spacing, radii and shadows — is
+customizable; nothing about the design is locked. The same CSS applies to every tenant, so a
+single edit rebrands the whole dashboard.
+
 ## Security and data
 
 - Webhooks are verified with HMAC signatures before any payload is trusted.
 - The dashboard is protected by `ADMIN_TOKEN`.
 - Customer data stays in your database and your Google Sheet. Nothing is sent to
   a third party except the messages you configure.
+- Meta, Google and Razorpay each have their own terms and data policies. You are
+  the data controller for bookings, contact details and payment metadata; add a
+  privacy policy and a lawful basis before operating this for real customers.
 - Tenant credentials are stored in plaintext in SQLite. See
   [SECURITY.md](SECURITY.md) before running this for multiple businesses.
 

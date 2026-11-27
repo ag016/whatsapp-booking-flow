@@ -178,7 +178,7 @@ function buildQuestionsPreview() {
   }
 
   container.innerHTML = `
-    <div class="preview-industry-type">📋 ${preset.emoji} ${escapeHtml(preset.label)}</div>
+    <div class="preview-industry-type">${escapeHtml(preset.label)}</div>
     <div class="questions-list">
       ${preset.formQuestions.map((question, index) => `
         <div class="question-preview-item">
@@ -221,17 +221,17 @@ function buildSummary() {
     { label: 'Deposit', value: `${formatMoney(amount, currency)} (refundable)` },
     {
       label: 'WhatsApp',
-      value: document.getElementById('phone_number_id').value ? '✅ Configured' : '❌ Missing',
+      value: document.getElementById('phone_number_id').value ? 'Configured' : 'Missing',
       cls: document.getElementById('phone_number_id').value ? 'connected' : '',
     },
     {
       label: 'Google',
-      value: localStorage.getItem('bf_google_connected') === 'true' ? '✅ Connected' : '❌ Not connected',
+      value: localStorage.getItem('bf_google_connected') === 'true' ? 'Connected' : 'Not connected',
       cls: localStorage.getItem('bf_google_connected') === 'true' ? 'connected' : '',
     },
     {
       label: 'Razorpay',
-      value: document.getElementById('razorpay_key_id').value ? '✅ Configured' : '❌ Missing',
+      value: document.getElementById('razorpay_key_id').value ? 'Configured' : 'Missing',
       cls: document.getElementById('razorpay_key_id').value ? 'connected' : '',
     },
     { label: 'Slots', value: `${document.getElementById('slot_duration').value} min` },
@@ -265,10 +265,10 @@ function checkGoogleCallback() {
   if (params.get('google') === 'connected') {
     localStorage.setItem('bf_google_connected', 'true');
     updateGoogleStatus(true);
-    showToast('✅ Google account connected', 'success');
+    showToast('Google account connected', 'success');
     window.history.replaceState({}, '', '/dashboard/');
   } else if (params.get('google') === 'error') {
-    showToast(`❌ Google connection failed: ${params.get('message')}`, 'error');
+    showToast(`Google connection failed: ${params.get('message')}`, 'error');
     window.history.replaceState({}, '', '/dashboard/');
   }
 
@@ -282,7 +282,7 @@ function updateGoogleStatus(connected) {
   if (!connected) return;
   status.className = 'integration-status connected';
   status.innerHTML = `
-    <div class="integration-icon">🟢</div>
+    <div class="integration-icon" aria-hidden="true"></div>
     <div class="integration-info">
       <strong>Connected</strong>
       <p>Google Calendar and Sheets access granted</p>
@@ -326,12 +326,12 @@ async function saveTenant() {
 
     currentTenantId = result.id;
     localStorage.setItem('bf_tenant_id', result.id);
-    showToast('🚀 Configuration saved', 'success');
+    showToast('Configuration saved', 'success');
   } catch (err) {
-    showToast(`❌ ${err.message}`, 'error');
+    showToast(`${err.message}`, 'error');
   } finally {
     button.disabled = false;
-    button.textContent = '🚀 Save & launch';
+    button.textContent = 'Save and launch';
   }
 }
 

@@ -112,6 +112,24 @@ WhatsApp token instead of a System User token, a malformed PEM in
 9. **No client or customer data in the repository.** Sample names must be
    obviously fake.
 
+## Design tokens
+
+The dashboard look is driven by CSS custom properties at the top of
+`public/dashboard/style.css` (`:root`). It ships in its own stone/green palette,
+documented in `README.md` as a public customization point.
+
+- Use `var(--paper)`, `var(--ink)`, `var(--accent)`, `var(--line)`, `var(--font)`,
+  `var(--serif)` and `var(--mono)`. Do not hardcode colours in component rules.
+- For ink transparency, use
+  `color-mix(in srgb, var(--ink) N%, transparent)` so the tint follows the
+  palette.
+- Keep the `theme-color` meta in `public/dashboard/index.html` equal to
+  `--paper`.
+- The dashboard loads no external fonts or scripts; keep it that way and style
+  with the token stacks instead.
+- Restyling is presentation-only. Do not change `escapeHtml`, the `/api`
+  authentication rules or the webhook verification while editing CSS.
+
 ## Common tasks
 
 **Add an industry.** Append an object to `INDUSTRIES` in

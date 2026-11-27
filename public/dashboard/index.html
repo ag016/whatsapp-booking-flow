@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eef2ef">
   <title>Booking Flow — Dashboard</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,21 +23,21 @@
   <!-- ─── Sidebar ─────────────────────────────────────────── -->
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-brand">
-      <span class="brand-icon">⚡</span>
+      <span class="brand-icon" aria-hidden="true"></span>
       <h1>Booking Flow</h1>
     </div>
     <nav class="sidebar-nav">
       <a href="#" class="nav-item active" data-section="setup">
-        <span class="nav-icon">⚙️</span> Setup
+        <span class="nav-icon" aria-hidden="true">01</span> Setup
       </a>
       <a href="#" class="nav-item" data-section="bookings">
-        <span class="nav-icon">📅</span> Bookings
+        <span class="nav-icon" aria-hidden="true">02</span> Bookings
       </a>
       <a href="#" class="nav-item" data-section="analytics">
-        <span class="nav-icon">📊</span> Analytics
+        <span class="nav-icon" aria-hidden="true">03</span> Analytics
       </a>
       <a href="#" class="nav-item" data-section="messages">
-        <span class="nav-icon">💬</span> Messages
+        <span class="nav-icon" aria-hidden="true">04</span> Messages
       </a>
     </nav>
     <div class="sidebar-footer">
@@ -89,7 +89,7 @@
       <div class="setup-step active" id="step-1">
         <div class="card">
           <div class="card-header">
-            <h3>🏢 Business information</h3>
+            <h3>Business information</h3>
           </div>
           <div class="card-body">
             <div class="form-group">
@@ -154,7 +154,7 @@
       <div class="setup-step" id="step-2">
         <div class="card">
           <div class="card-header">
-            <h3>📱 WhatsApp Business API</h3>
+            <h3>WhatsApp Business API</h3>
             <p class="card-subtitle">Get these from <a href="https://developers.facebook.com" target="_blank" rel="noopener">Meta Developer Dashboard</a> → WhatsApp → API Setup</p>
           </div>
           <div class="card-body">
@@ -192,12 +192,12 @@
       <div class="setup-step" id="step-3">
         <div class="card">
           <div class="card-header">
-            <h3>🔗 Google Calendar & Sheets</h3>
+            <h3>Google Calendar &amp; Sheets</h3>
             <p class="card-subtitle">Connect a Google account to read availability and log form data</p>
           </div>
           <div class="card-body">
             <div class="integration-status" id="googleStatus">
-              <div class="integration-icon">🔴</div>
+              <div class="integration-icon" aria-hidden="true"></div>
               <div class="integration-info">
                 <strong>Not connected</strong>
                 <p>Click below to sign in with Google</p>
@@ -229,7 +229,7 @@
       <div class="setup-step" id="step-4">
         <div class="card">
           <div class="card-header">
-            <h3>💳 Razorpay</h3>
+            <h3>Razorpay</h3>
             <p class="card-subtitle">Get your API keys from <a href="https://dashboard.razorpay.com/app/keys" target="_blank" rel="noopener">Razorpay Dashboard</a></p>
           </div>
           <div class="card-body">
@@ -258,32 +258,32 @@
       <div class="setup-step" id="step-5">
         <div class="card">
           <div class="card-header">
-            <h3>🔍 Review and launch</h3>
+            <h3>Review and launch</h3>
             <p class="card-subtitle">Check the configuration before saving</p>
           </div>
           <div class="card-body">
             <div class="section-header" style="margin-bottom: 16px;">
-              <h4>📝 Intake questions</h4>
+              <h4>Intake questions</h4>
             </div>
             <div id="industryQuestionsPreview" class="industry-questions-preview"></div>
 
             <div class="card-divider"></div>
 
             <div class="section-header" style="margin-bottom: 16px;">
-              <h4>👋 Opening message</h4>
+              <h4>Opening message</h4>
             </div>
             <div id="greetingPreview" class="message-preview-box"></div>
 
             <div class="card-divider"></div>
 
             <div class="section-header" style="margin-bottom: 16px;">
-              <h3>📋 Summary</h3>
+              <h3>Summary</h3>
             </div>
             <div class="summary-grid" id="setupSummary"></div>
 
             <div class="btn-row">
               <button class="btn btn-secondary" onclick="prevStep(4)">← Back</button>
-              <button class="btn btn-primary btn-lg" onclick="saveTenant()" id="btnSave">🚀 Save & launch</button>
+              <button class="btn btn-primary btn-lg" onclick="saveTenant()" id="btnSave">Save and launch</button>
             </div>
           </div>
         </div>
@@ -294,7 +294,7 @@
     <section class="content-section" id="section-bookings">
       <div class="section-header">
         <h2>Recent bookings</h2>
-        <button class="btn btn-outline btn-sm" onclick="loadBookings()">🔄 Refresh</button>
+        <button class="btn btn-outline btn-sm" onclick="loadBookings()">Refresh</button>
       </div>
       <div class="table-container">
         <table class="data-table">
@@ -323,22 +323,22 @@
       </div>
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-icon">📅</div>
+          <div class="stat-icon" aria-hidden="true">01</div>
           <div class="stat-value" id="statTotal">0</div>
           <div class="stat-label">Total bookings</div>
         </div>
         <div class="stat-card confirmed">
-          <div class="stat-icon">✅</div>
+          <div class="stat-icon" aria-hidden="true">02</div>
           <div class="stat-value" id="statConfirmed">0</div>
           <div class="stat-label">Confirmed (paid)</div>
         </div>
         <div class="stat-card pending">
-          <div class="stat-icon">⏳</div>
+          <div class="stat-icon" aria-hidden="true">03</div>
           <div class="stat-value" id="statPending">0</div>
           <div class="stat-label">Pending payment</div>
         </div>
         <div class="stat-card rate">
-          <div class="stat-icon">📈</div>
+          <div class="stat-icon" aria-hidden="true">04</div>
           <div class="stat-value" id="statConversion">0%</div>
           <div class="stat-label">Conversion rate</div>
         </div>
@@ -353,31 +353,31 @@
       </div>
       <div class="message-preview-grid">
         <div class="message-card">
-          <div class="message-type">⏱ 5 min — deposit reminder</div>
+          <div class="message-type">5 min — deposit reminder</div>
           <div class="message-preview">Hey {name}! 👋 You were just about to confirm your appointment with {business}. 💰 A {amount} refundable deposit holds your slot — you get it back when you show up.</div>
         </div>
         <div class="message-card">
-          <div class="message-type">⏱ 2 hr — deposit reminder</div>
+          <div class="message-type">2 hr — deposit reminder</div>
           <div class="message-preview">Hi {name}, your slot with {business} is still reserved but unconfirmed. 💰 Pay the {amount} refundable deposit to lock it in. It's refunded when you attend.</div>
         </div>
         <div class="message-card">
-          <div class="message-type">⏱ 23 hr — last chance</div>
+          <div class="message-type">23 hr — last chance</div>
           <div class="message-preview">{name}, last chance! ⚡ Your slot with {business} will be released soon. It's a {amount} deposit, refunded in full when you attend.</div>
         </div>
         <div class="message-card">
-          <div class="message-type">📅 Day before</div>
+          <div class="message-type">Day before</div>
           <div class="message-preview">Hi {name}! Your appointment with {business} is tomorrow at {time}. ✅ Your deposit is refunded when you check in.</div>
         </div>
         <div class="message-card">
-          <div class="message-type">🌅 Morning of</div>
+          <div class="message-type">Morning of</div>
           <div class="message-preview">Good morning, {name}! ☀️ Your appointment with {business} is today at {time}. ✅ Your deposit is refunded on arrival.</div>
         </div>
         <div class="message-card">
-          <div class="message-type">⏰ 1 hr before</div>
+          <div class="message-type">1 hr before</div>
           <div class="message-preview">{name}, your appointment with {business} is in one hour! ✅ Deposit refunded at check-in. See you shortly! 👋</div>
         </div>
         <div class="message-card">
-          <div class="message-type">📆 Re-engagement (day 3+)</div>
+          <div class="message-type">Re-engagement (day 3+)</div>
           <div class="message-preview">Hi {name} 👋 We noticed you started booking with {business} but didn't confirm. No worries — your slot is a {amount} refundable deposit away.</div>
         </div>
       </div>
