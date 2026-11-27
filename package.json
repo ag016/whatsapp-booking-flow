@@ -1,0 +1,48 @@
+{
+  "name": "whatsapp-booking-flow",
+  "version": "1.0.0",
+  "description": "Refundable-deposit booking over WhatsApp Flows, with Google Calendar, Google Sheets and Razorpay.",
+  "main": "server.js",
+  "license": "MIT",
+  "author": "Bifro Tech Inc.",
+  "homepage": "https://bifro.ca",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bifro-tech/whatsapp-booking-flow.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bifro-tech/whatsapp-booking-flow/issues"
+  },
+  "keywords": [
+    "whatsapp",
+    "whatsapp-flows",
+    "booking",
+    "razorpay",
+    "google-calendar",
+    "appointments"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "better-sqlite3": "^13.0.3",
+    "body-parser": "^1.20.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "googleapis": "^140.0.1",
+    "node-cron": "^3.0.3",
+    "razorpay": "^2.9.4",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7",
+    "supertest": "^7.0.0"
+  }
+}

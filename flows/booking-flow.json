@@ -1,0 +1,258 @@
+{
+  "version": "5.0",
+  "screens": [
+    {
+      "id": "WELCOME",
+      "title": "Book Your Appointment",
+      "terminal": false,
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextHeading",
+            "text": "Welcome! 👋"
+          },
+          {
+            "type": "TextBody",
+            "text": "We're excited to help you book your appointment. It takes just a minute!\n\nHere's what we'll need:\n• A few quick details about you\n• Your preferred date & time\n\nLet's get started!"
+          },
+          {
+            "type": "Footer",
+            "label": "Let's Book →",
+            "on-click-action": {
+              "name": "navigate",
+              "next": { "type": "screen", "name": "YOUR_DETAILS" },
+              "payload": {}
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "YOUR_DETAILS",
+      "title": "Your Details",
+      "terminal": false,
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextHeading",
+            "text": "Tell us about yourself"
+          },
+          {
+            "type": "TextInput",
+            "name": "customer_name",
+            "label": "Your Full Name",
+            "required": true,
+            "input-type": "text",
+            "helper-text": "As you'd like us to address you"
+          },
+          {
+            "type": "TextInput",
+            "name": "customer_email",
+            "label": "Email Address",
+            "required": false,
+            "input-type": "email"
+          },
+          {
+            "type": "TextInput",
+            "name": "customer_city",
+            "label": "Your City",
+            "required": false,
+            "input-type": "text"
+          },
+          {
+            "type": "RadioButtonsGroup",
+            "name": "heard_about_us",
+            "label": "How did you hear about us?",
+            "required": false,
+            "data-source": [
+              { "id": "instagram", "title": "Instagram" },
+              { "id": "facebook", "title": "Facebook" },
+              { "id": "google", "title": "Google Search" },
+              { "id": "friend", "title": "Friend / Referral" },
+              { "id": "other", "title": "Other" }
+            ]
+          },
+          {
+            "type": "Footer",
+            "label": "Next: Pick a Date →",
+            "on-click-action": {
+              "name": "data_exchange",
+              "payload": {
+                "customer_name": "${form.customer_name}",
+                "customer_email": "${form.customer_email}",
+                "customer_city": "${form.customer_city}",
+                "heard_about_us": "${form.heard_about_us}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "SELECT_DATE",
+      "title": "Select a Date",
+      "terminal": false,
+      "data": {
+        "available_dates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          },
+          "__example__": [
+            { "id": "2026-03-18", "title": "Wed, Mar 18", "description": "5 slots available" }
+          ]
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextHeading",
+            "text": "📅 Choose Your Date"
+          },
+          {
+            "type": "TextBody",
+            "text": "Select from the available dates below:"
+          },
+          {
+            "type": "RadioButtonsGroup",
+            "name": "selected_date",
+            "label": "Available Dates",
+            "required": true,
+            "data-source": "${data.available_dates}"
+          },
+          {
+            "type": "Footer",
+            "label": "Next: Pick a Time →",
+            "on-click-action": {
+              "name": "data_exchange",
+              "payload": {
+                "selected_date": "${form.selected_date}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "SELECT_TIME",
+      "title": "Select a Time",
+      "terminal": false,
+      "data": {
+        "available_times": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" }
+            }
+          },
+          "__example__": [
+            { "id": "10:00", "title": "10:00 AM" }
+          ]
+        },
+        "selected_date": { "type": "string", "__example__": "2026-03-18" },
+        "selected_date_label": { "type": "string", "__example__": "Wed, Mar 18" }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextHeading",
+            "text": "⏰ Choose Your Time"
+          },
+          {
+            "type": "TextBody",
+            "text": "Available slots for ${data.selected_date_label}:"
+          },
+          {
+            "type": "RadioButtonsGroup",
+            "name": "selected_time",
+            "label": "Available Times",
+            "required": true,
+            "data-source": "${data.available_times}"
+          },
+          {
+            "type": "Footer",
+            "label": "Review Booking →",
+            "on-click-action": {
+              "name": "data_exchange",
+              "payload": {
+                "selected_date": "${data.selected_date}",
+                "selected_time": "${form.selected_time}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "CONFIRM",
+      "title": "Confirm Booking",
+      "terminal": false,
+      "data": {
+        "selected_date": { "type": "string", "__example__": "2026-03-18" },
+        "selected_time": { "type": "string", "__example__": "10:00" },
+        "booking_amount": { "type": "string", "__example__": "50" },
+        "business_name": { "type": "string", "__example__": "My Business" }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextHeading",
+            "text": "✅ Confirm Your Booking"
+          },
+          {
+            "type": "TextBody",
+            "text": "Please review your booking details:\n\n📅 Date: ${data.selected_date}\n⏰ Time: ${data.selected_time}\n💰 Amount: ${data.booking_amount}\n\nYou'll receive a secure payment link after confirming."
+          },
+          {
+            "type": "OptIn",
+            "name": "terms_accepted",
+            "label": "I agree to the booking terms & cancellation policy",
+            "required": true
+          },
+          {
+            "type": "Footer",
+            "label": "Confirm & Proceed to Pay",
+            "on-click-action": {
+              "name": "complete",
+              "payload": {
+                "selected_date": "${data.selected_date}",
+                "selected_time": "${data.selected_time}",
+                "terms_accepted": "${form.terms_accepted}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "SUCCESS",
+      "title": "Booking Submitted! 🎉",
+      "terminal": true,
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextHeading",
+            "text": "Almost There! 🎉"
+          },
+          {
+            "type": "TextBody",
+            "text": "Your booking details have been submitted successfully!\n\nA secure payment link will be sent to you in the chat. Complete the payment to confirm your slot.\n\nThank you!"
+          }
+        ]
+      }
+    }
+  ]
+}

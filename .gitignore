@@ -1,0 +1,21 @@
+# Base rules
+.env
+.env.*
+!.env.example
+.secrets/
+.DS_Store
+Thumbs.db
+*.log
+
+# Node
+node_modules/
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Local data
+data/
+*.db
+*.db-shm
+*.db-wal

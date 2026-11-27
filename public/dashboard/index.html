@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Flow — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ─── Unlock overlay ─────────────────────────────────── -->
+  <div class="unlock-overlay" id="unlockOverlay" hidden>
+    <form class="unlock-card" id="unlockForm">
+      <h2>Dashboard access</h2>
+      <p>Enter the <code>ADMIN_TOKEN</code> from your <code>.env</code> file, or the token printed in the server log on first run.</p>
+      <input type="password" id="adminTokenInput" placeholder="Admin token" autocomplete="current-password" required>
+      <button class="btn btn-primary" type="submit">Unlock</button>
+      <p class="unlock-error" id="unlockError"></p>
+    </form>
+  </div>
+
+  <!-- ─── Sidebar ─────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon">⚡</span>
+      <h1>Booking Flow</h1>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="setup">
+        <span class="nav-icon">⚙️</span> Setup
+      </a>
+      <a href="#" class="nav-item" data-section="bookings">
+        <span class="nav-icon">📅</span> Bookings
+      </a>
+      <a href="#" class="nav-item" data-section="analytics">
+        <span class="nav-icon">📊</span> Analytics
+      </a>
+      <a href="#" class="nav-item" data-section="messages">
+        <span class="nav-icon">💬</span> Messages
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="status-badge" id="systemStatus">
+        <span class="status-dot"></span>
+        <span>System active</span>
+      </div>
+      <p class="sidebar-credit">Built by <a href="https://bifro.ca" target="_blank" rel="noopener">Bifro Tech Inc.</a></p>
+    </div>
+  </aside>
+
+  <!-- ─── Main Content ────────────────────────────────────── -->
+  <main class="main-content">
+    <!-- ─── Setup ───────────────────────────────────────── -->
+    <section class="content-section active" id="section-setup">
+      <div class="section-header">
+        <h2>Set up your booking system</h2>
+        <p>Connect your WhatsApp, Google, and Razorpay accounts to get started.</p>
+      </div>
+
+      <div class="setup-progress">
+        <div class="progress-step active" data-step="1">
+          <div class="step-num">1</div>
+          <span>Business</span>
+        </div>
+        <div class="progress-connector"></div>
+        <div class="progress-step" data-step="2">
+          <div class="step-num">2</div>
+          <span>WhatsApp API</span>
+        </div>
+        <div class="progress-connector"></div>
+        <div class="progress-step" data-step="3">
+          <div class="step-num">3</div>
+          <span>Google</span>
+        </div>
+        <div class="progress-connector"></div>
+        <div class="progress-step" data-step="4">
+          <div class="step-num">4</div>
+          <span>Razorpay</span>
+        </div>
+        <div class="progress-connector"></div>
+        <div class="progress-step" data-step="5">
+          <div class="step-num">5</div>
+          <span>Review</span>
+        </div>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="setup-step active" id="step-1">
+        <div class="card">
+          <div class="card-header">
+            <h3>🏢 Business information</h3>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label for="industry">Industry</label>
+              <select id="industry" onchange="onIndustryChange()">
+                <option value="aesthetic">Loading…</option>
+              </select>
+              <small class="form-help">Sets the intake questions and the opening message. Add your own in <code>config/industry-presets.js</code>.</small>
+            </div>
+            <div class="form-group">
+              <label for="business_name">Business name</label>
+              <input type="text" id="business_name" placeholder="e.g. Northside Studio">
+            </div>
+            <div class="form-group">
+              <label for="city">City</label>
+              <input type="text" id="city" placeholder="e.g. Toronto">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="booking_amount">Refundable deposit</label>
+                <input type="number" id="booking_amount" value="50" min="0">
+                <small class="form-help">Refunded in full when the customer attends.</small>
+              </div>
+              <div class="form-group">
+                <label for="booking_currency">Currency</label>
+                <select id="booking_currency">
+                  <option value="USD" selected>USD</option>
+                  <option value="CAD">CAD</option>
+                  <option value="GBP">GBP</option>
+                  <option value="EUR">EUR</option>
+                  <option value="INR">INR</option>
+                  <option value="AUD">AUD</option>
+                  <option value="AED">AED</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="start_hour">Start hour</label>
+                <select id="start_hour"></select>
+              </div>
+              <div class="form-group">
+                <label for="end_hour">End hour</label>
+                <select id="end_hour"></select>
+              </div>
+              <div class="form-group">
+                <label for="slot_duration">Slot duration</label>
+                <select id="slot_duration">
+                  <option value="15">15 min</option>
+                  <option value="30" selected>30 min</option>
+                  <option value="45">45 min</option>
+                  <option value="60">60 min</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="nextStep(2)">Next: WhatsApp API →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="setup-step" id="step-2">
+        <div class="card">
+          <div class="card-header">
+            <h3>📱 WhatsApp Business API</h3>
+            <p class="card-subtitle">Get these from <a href="https://developers.facebook.com" target="_blank" rel="noopener">Meta Developer Dashboard</a> → WhatsApp → API Setup</p>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label for="waba_id">WhatsApp Business Account ID</label>
+              <input type="text" id="waba_id" placeholder="e.g. 123456789012345">
+            </div>
+            <div class="form-group">
+              <label for="phone_number_id">Phone number ID</label>
+              <input type="text" id="phone_number_id" placeholder="e.g. 987654321098765">
+            </div>
+            <div class="form-group">
+              <label for="wa_token">Permanent access token</label>
+              <input type="password" id="wa_token" placeholder="Leave blank to keep the current token">
+              <small class="form-help">System user token with <code>whatsapp_business_messaging</code>.</small>
+            </div>
+            <div class="form-group">
+              <label for="wa_app_secret">App secret</label>
+              <input type="password" id="wa_app_secret" placeholder="Leave blank to keep the current secret">
+              <small class="form-help">Used to verify the <code>X-Hub-Signature-256</code> header on every webhook.</small>
+            </div>
+            <div class="form-group">
+              <label for="flow_id">Flow ID</label>
+              <input type="text" id="flow_id" placeholder="From Flow Builder after publishing">
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-secondary" onclick="prevStep(1)">← Back</button>
+              <button class="btn btn-primary" onclick="nextStep(3)">Next: Google →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="setup-step" id="step-3">
+        <div class="card">
+          <div class="card-header">
+            <h3>🔗 Google Calendar & Sheets</h3>
+            <p class="card-subtitle">Connect a Google account to read availability and log form data</p>
+          </div>
+          <div class="card-body">
+            <div class="integration-status" id="googleStatus">
+              <div class="integration-icon">🔴</div>
+              <div class="integration-info">
+                <strong>Not connected</strong>
+                <p>Click below to sign in with Google</p>
+              </div>
+            </div>
+            <button class="btn btn-google" id="btnGoogleConnect" onclick="connectGoogle()">
+              <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" width="20">
+              Sign in with Google
+            </button>
+            <div class="form-group" style="margin-top: 24px;">
+              <label for="google_sheet_id">Google Sheet ID</label>
+              <input type="text" id="google_sheet_id" placeholder="From the sheet URL">
+              <small class="form-help">Create a sheet and copy the long ID from its URL.</small>
+            </div>
+            <div class="form-group">
+              <label for="google_calendar_id">Calendar ID</label>
+              <input type="text" id="google_calendar_id" value="primary" placeholder="primary">
+              <small class="form-help">Use <code>primary</code> for the main calendar, or paste a specific calendar ID.</small>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-secondary" onclick="prevStep(2)">← Back</button>
+              <button class="btn btn-primary" onclick="nextStep(4)">Next: Razorpay →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="setup-step" id="step-4">
+        <div class="card">
+          <div class="card-header">
+            <h3>💳 Razorpay</h3>
+            <p class="card-subtitle">Get your API keys from <a href="https://dashboard.razorpay.com/app/keys" target="_blank" rel="noopener">Razorpay Dashboard</a></p>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label for="razorpay_key_id">Key ID</label>
+              <input type="text" id="razorpay_key_id" placeholder="rzp_live_… or rzp_test_…">
+            </div>
+            <div class="form-group">
+              <label for="razorpay_key_secret">Key secret</label>
+              <input type="password" id="razorpay_key_secret" placeholder="Leave blank to keep the current secret">
+            </div>
+            <div class="form-group">
+              <label for="razorpay_webhook_secret">Webhook secret</label>
+              <input type="password" id="razorpay_webhook_secret" placeholder="Leave blank to keep the current secret">
+              <small class="form-help">Webhook URL: <code id="rzpWebhookUrl"></code></small>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-secondary" onclick="prevStep(3)">← Back</button>
+              <button class="btn btn-primary" onclick="nextStep(5)">Next: Review →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="setup-step" id="step-5">
+        <div class="card">
+          <div class="card-header">
+            <h3>🔍 Review and launch</h3>
+            <p class="card-subtitle">Check the configuration before saving</p>
+          </div>
+          <div class="card-body">
+            <div class="section-header" style="margin-bottom: 16px;">
+              <h4>📝 Intake questions</h4>
+            </div>
+            <div id="industryQuestionsPreview" class="industry-questions-preview"></div>
+
+            <div class="card-divider"></div>
+
+            <div class="section-header" style="margin-bottom: 16px;">
+              <h4>👋 Opening message</h4>
+            </div>
+            <div id="greetingPreview" class="message-preview-box"></div>
+
+            <div class="card-divider"></div>
+
+            <div class="section-header" style="margin-bottom: 16px;">
+              <h3>📋 Summary</h3>
+            </div>
+            <div class="summary-grid" id="setupSummary"></div>
+
+            <div class="btn-row">
+              <button class="btn btn-secondary" onclick="prevStep(4)">← Back</button>
+              <button class="btn btn-primary btn-lg" onclick="saveTenant()" id="btnSave">🚀 Save & launch</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Bookings ────────────────────────────────────── -->
+    <section class="content-section" id="section-bookings">
+      <div class="section-header">
+        <h2>Recent bookings</h2>
+        <button class="btn btn-outline btn-sm" onclick="loadBookings()">🔄 Refresh</button>
+      </div>
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsTable">
+            <tr><td colspan="7" class="empty-state">No bookings yet. They appear here once customers start booking.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ─── Analytics ───────────────────────────────────── -->
+    <section class="content-section" id="section-analytics">
+      <div class="section-header">
+        <h2>Analytics</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📅</div>
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-label">Total bookings</div>
+        </div>
+        <div class="stat-card confirmed">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value" id="statConfirmed">0</div>
+          <div class="stat-label">Confirmed (paid)</div>
+        </div>
+        <div class="stat-card pending">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-value" id="statPending">0</div>
+          <div class="stat-label">Pending payment</div>
+        </div>
+        <div class="stat-card rate">
+          <div class="stat-icon">📈</div>
+          <div class="stat-value" id="statConversion">0%</div>
+          <div class="stat-label">Conversion rate</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Messages ────────────────────────────────────── -->
+    <section class="content-section" id="section-messages">
+      <div class="section-header">
+        <h2>Message templates</h2>
+        <p>These are the automated messages customers receive. Amounts are formatted in the tenant's currency.</p>
+      </div>
+      <div class="message-preview-grid">
+        <div class="message-card">
+          <div class="message-type">⏱ 5 min — deposit reminder</div>
+          <div class="message-preview">Hey {name}! 👋 You were just about to confirm your appointment with {business}. 💰 A {amount} refundable deposit holds your slot — you get it back when you show up.</div>
+        </div>
+        <div class="message-card">
+          <div class="message-type">⏱ 2 hr — deposit reminder</div>
+          <div class="message-preview">Hi {name}, your slot with {business} is still reserved but unconfirmed. 💰 Pay the {amount} refundable deposit to lock it in. It's refunded when you attend.</div>
+        </div>
+        <div class="message-card">
+          <div class="message-type">⏱ 23 hr — last chance</div>
+          <div class="message-preview">{name}, last chance! ⚡ Your slot with {business} will be released soon. It's a {amount} deposit, refunded in full when you attend.</div>
+        </div>
+        <div class="message-card">
+          <div class="message-type">📅 Day before</div>
+          <div class="message-preview">Hi {name}! Your appointment with {business} is tomorrow at {time}. ✅ Your deposit is refunded when you check in.</div>
+        </div>
+        <div class="message-card">
+          <div class="message-type">🌅 Morning of</div>
+          <div class="message-preview">Good morning, {name}! ☀️ Your appointment with {business} is today at {time}. ✅ Your deposit is refunded on arrival.</div>
+        </div>
+        <div class="message-card">
+          <div class="message-type">⏰ 1 hr before</div>
+          <div class="message-preview">{name}, your appointment with {business} is in one hour! ✅ Deposit refunded at check-in. See you shortly! 👋</div>
+        </div>
+        <div class="message-card">
+          <div class="message-type">📆 Re-engagement (day 3+)</div>
+          <div class="message-preview">Hi {name} 👋 We noticed you started booking with {business} but didn't confirm. No worries — your slot is a {amount} refundable deposit away.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
